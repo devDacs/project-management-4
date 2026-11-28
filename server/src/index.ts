@@ -4,6 +4,9 @@ import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
 
+/* ROUTE IMPORTS */
+import projectRoutes from "./routes/projectRoutes.js";
+
 /* CONFIGURATION */
 const app = express();
 const port = Number(process.env.PORT) || 3001;
@@ -22,6 +25,9 @@ app.use(
 app.use(morgan("common"));
 
 app.use(cors());
+
+/* ROUTES */
+app.use("/projects", projectRoutes);
 
 /* START SERVER */
 app.listen(port, "0.0.0.0", () => {
