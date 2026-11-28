@@ -4,7 +4,7 @@ import { LockIcon, X } from "lucide-react";
 import Image from "next/image";
 import React, { useState } from "react";
 import { cn } from "@/lib/utils";
-import { Accordion } from ".";
+import { Accordion, SidebarMenu } from ".";
 
 const Sidebar = () => {
   const [showProjects, setShowProjects] = useState(false);
@@ -65,7 +65,7 @@ const Sidebar = () => {
         </div>
 
         {/* NAVBAR LINKS */}
-        <nav className="z-10 w-full"></nav>
+        <SidebarMenu />
 
         {/* PROJECT LINKS */}
         <Accordion
