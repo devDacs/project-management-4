@@ -11,3 +11,84 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model User {
+  id                Int     @id @default(autoincrement())
+  cognitoId         String  @unique
+  username          String  @unique
+  profilePictureUrl String?
+  teamId            Int?
+
+  authoredTasks Task[]       @relation("TaskAuthor")
+  assignedTasks Task[]       @relation("TaskAssignee")
+  attachments   Attachment[]
+  comments      Comment[]
+  team          Team?        @relation(fields: [teamId], references: [id])
+
+  teamAsProductOwner   Team[] @relation("TeamProductOwner")
+  teamAsProjectManager Team[] @relation("TeamProjectManager")
+}
+
+model Team {
+  id                   Int    @id @default(autoincrement())
+  teamName             String
+  productOwnerUserId   Int?
+  projectManagerUserId Int?
+
+  users User[]
+
+  teamProductOwner   User? @relation("TeamProductOwner", fields: [productOwnerUserId], references: [id])
+  teamProjectManager User? @relation("TeamProjectManager", fields: [projectManagerUserId], references: [id])
+}
+
+model Project {
+  id          Int       @id @default(autoincrement())
+  name        String
+  description String?
+  startDate   DateTime?
+  endDate     DateTime?
+
+  tasks Task[]
+}
+
+model Task {
+  id             Int       @id @default(autoincrement())
+  title          String
+  description    String?
+  status         String
+  priority       String
+  tags           String?
+  startDate      DateTime?
+  dueDate        DateTime?
+  points         Int?
+  projectId      Int
+  authorUserId   Int
+  assignedUserId Int?
+
+  project     Project      @relation(fields: [projectId], references: [id])
+  author      User         @relation("TaskAuthor", fields: [authorUserId], references: [id])
+  assignee    User?        @relation("TaskAssignee", fields: [assignedUserId], references: [id])
+  attachments Attachment[]
+  comments    Comment[]
+}
+
+model Attachment {
+  id           Int     @id @default(autoincrement())
+  fileURL      String
+  fileName     String?
+  taskId       Int
+  uploadedById Int
+
+  task       Task @relation(fields: [taskId], references: [id])
+  uploadedBy User @relation(fields: [uploadedById], references: [id])
+}
+
+model Comment {
+  id     Int    @id @default(autoincrement())
+  text   String
+  taskId Int
+  userId Int
+
+  task Task @relation(fields: [taskId], references: [id])
+  user User @relation(fields: [userId], references: [id])
+}
