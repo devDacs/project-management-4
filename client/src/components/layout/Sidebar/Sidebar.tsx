@@ -5,6 +5,7 @@ import Image from "next/image";
 import React, { useState } from "react";
 import { cn } from "@/lib/utils";
 import { Accordion, SidebarMenu } from ".";
+import { PrioritySidebarList } from "@/features/priority";
 
 const Sidebar = () => {
   const [showProjects, setShowProjects] = useState(false);
@@ -83,6 +84,7 @@ const Sidebar = () => {
           onToggle={handleShowPriority}
         >
           {/* PRIORITIES LIST */}
+          <PrioritySidebarList />
         </Accordion>
       </div>
     </div>
