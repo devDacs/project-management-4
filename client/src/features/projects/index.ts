@@ -1,3 +1,6 @@
+/* Components */
+export { default as ProjectSidebarList } from "./components/ProjectSidebarList";
+
 /* Types */
 export type { Project } from "./types/project.types";
 

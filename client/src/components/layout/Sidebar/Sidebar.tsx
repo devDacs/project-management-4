@@ -6,6 +6,7 @@ import React, { useState } from "react";
 import { cn } from "@/lib/utils";
 import { Accordion, SidebarMenu } from ".";
 import { PrioritySidebarList } from "@/features/priority";
+import { ProjectSidebarList } from "@/features/projects";
 
 const Sidebar = () => {
   const [showProjects, setShowProjects] = useState(false);
@@ -75,6 +76,7 @@ const Sidebar = () => {
           onToggle={handleShowProjects}
         >
           {/* PROJECT LIST */}
+          <ProjectSidebarList />
         </Accordion>
 
         {/* PRIORITIES LINKS */}
