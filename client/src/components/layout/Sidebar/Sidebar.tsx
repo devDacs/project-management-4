@@ -1,3 +1,5 @@
+"use client";
+
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { toggleSidebarCollapsed } from "@/store/slices/globalSlice";
 import { LockIcon, X } from "lucide-react";

@@ -1,3 +1,5 @@
+"use client";
+
 import { ROUTES } from "@/constants/routes";
 import { cn } from "@/lib/utils";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
