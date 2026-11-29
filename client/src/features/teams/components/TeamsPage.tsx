@@ -2,7 +2,7 @@
 
 import DataTable from "@/components/ui/DataTable";
 import Header from "@/components/ui/Header";
-import { useGetTeamsQuery } from "..";
+import { useGetTeamsQuery } from "../services/teamsApi";
 import type { GridColDef } from "@mui/x-data-grid";
 import Avatar from "@/components/ui/Avatar";
 import { useAppSelector } from "@/store/hooks";

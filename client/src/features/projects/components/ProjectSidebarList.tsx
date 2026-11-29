@@ -1,6 +1,6 @@
 "use client";
 
-import { useGetProjectsQuery } from "..";
+import { useGetProjectsQuery } from "../services/projectApi";
 import { SidebarItem } from "@/components/layout/Sidebar";
 import { Briefcase } from "lucide-react";
 import { ROUTES } from "@/constants/routes";

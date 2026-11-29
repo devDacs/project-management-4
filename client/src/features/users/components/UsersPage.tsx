@@ -1,6 +1,6 @@
 "use client";
 
-import { useGetUsersQuery } from "..";
+import { useGetUsersQuery } from "../services/userApi";
 import Header from "@/components/ui/Header";
 import DataTable from "@/components/ui/DataTable";
 import type { GridColDef } from "@mui/x-data-grid";

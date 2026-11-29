@@ -4,7 +4,7 @@ import { useAppSelector } from "@/store/hooks";
 import type { DisplayOption } from "gantt-task-react";
 import { ViewMode } from "gantt-task-react";
 import { useMemo, useState } from "react";
-import { useGetProjectsQuery } from "..";
+import { useGetProjectsQuery } from "../services/projectApi";
 import Header from "@/components/ui/Header";
 import GanttChart, { GanttChartDropdown } from "@/components/ui/GanttChart";
 import type { TaskType } from "gantt-task-react/dist/types/public-types";

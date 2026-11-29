@@ -1,5 +1,5 @@
 import { baseApi } from "@/store/services/baseApi";
-import type { Project } from "..";
+import type { Project } from "../types/project.types";
 
 const projectApi = baseApi.injectEndpoints({
   endpoints: ({ query }) => ({
