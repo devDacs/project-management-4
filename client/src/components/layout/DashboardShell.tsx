@@ -1,8 +1,8 @@
 "use client";
 
 import { useAppSelector } from "@/store/hooks";
-import Navbar from "../Navbar";
-import Sidebar from "../Sidebar";
+import Navbar from "./Navbar";
+import Sidebar from "./Sidebar";
 import { cn } from "@/lib/utils";
 
 const DashboardShell = ({ children }: { children: React.ReactNode }) => {
