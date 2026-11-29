@@ -1,5 +1,4 @@
 import { ChevronDown, ChevronRight } from "lucide-react";
-import React from "react";
 
 type Props = {
   children?: React.ReactNode;

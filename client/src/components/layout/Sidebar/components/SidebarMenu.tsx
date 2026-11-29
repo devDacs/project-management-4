@@ -1,4 +1,3 @@
-import React from "react";
 import type { SidebarItemProps } from "./SidebarItem";
 import {
   Briefcase,

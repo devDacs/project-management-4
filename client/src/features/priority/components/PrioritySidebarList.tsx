@@ -8,7 +8,6 @@ import {
   ShieldAlert,
 } from "lucide-react";
 import { SidebarItem } from "@/components/layout/Sidebar";
-import React from "react";
 
 const menuItems: SidebarItemProps[] = [
   { label: "Urgent", href: ROUTES.PRIORITY_URGENT, icon: AlertCircle },

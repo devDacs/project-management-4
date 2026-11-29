@@ -1,4 +1,3 @@
-import React from "react";
 import { useGetProjectsQuery } from "..";
 import { SidebarItem } from "@/components/layout/Sidebar";
 import { Briefcase } from "lucide-react";

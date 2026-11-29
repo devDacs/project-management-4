@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { useGetUsersQuery } from "..";
 import Header from "@/components/ui/Header";
 import DataTable from "@/components/ui/DataTable";

@@ -1,8 +1,7 @@
 import StoreProvider from "@/store/StoreProvider";
-import { type ReactNode } from "react";
 import LocalThemeProvider from "./LocalThemeProvider";
 
-const Providers = ({ children }: { children: ReactNode }) => {
+const Providers = ({ children }: { children: React.ReactNode }) => {
   return (
     <StoreProvider>
       <LocalThemeProvider>{children}</LocalThemeProvider>

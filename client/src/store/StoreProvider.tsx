@@ -1,13 +1,13 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useRef } from "react";
 import { setupListeners } from "@reduxjs/toolkit/query";
 import { Provider } from "react-redux";
 import { persistStore, type Persistor } from "redux-persist";
 import { PersistGate } from "redux-persist/integration/react";
 import { makeStore, type AppStore } from ".";
 
-const StoreProvider = ({ children }: { children: ReactNode }) => {
+const StoreProvider = ({ children }: { children: React.ReactNode }) => {
   const storeRef = useRef<AppStore | null>(null);
   const persistorRef = useRef<Persistor | null>(null);
 

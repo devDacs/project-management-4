@@ -6,7 +6,6 @@ import {
   GridToolbarFilterButton,
 } from "@mui/x-data-grid";
 import type { DataGridProps } from "@mui/x-data-grid";
-import React from "react";
 
 interface Props extends DataGridProps {
   withToolbar?: boolean;

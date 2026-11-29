@@ -2,7 +2,7 @@ import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { toggleSidebarCollapsed } from "@/store/slices/globalSlice";
 import { LockIcon, X } from "lucide-react";
 import Image from "next/image";
-import React, { useState } from "react";
+import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { Accordion, SidebarMenu } from ".";
 import { PrioritySidebarList } from "@/features/priority";

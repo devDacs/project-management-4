@@ -1,5 +1,4 @@
 import Header from "@/components/ui/Header";
-import React from "react";
 
 const USER_SETTINGS = {
   username: "johndoe",
