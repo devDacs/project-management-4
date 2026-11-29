@@ -6,9 +6,10 @@ import { LockIcon, X } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-import { Accordion, SidebarMenu } from ".";
 import { PrioritySidebarList } from "@/features/priority";
 import { ProjectSidebarList } from "@/features/projects";
+import Accordion from "./components/Accordion";
+import SidebarMenu from "./components/SidebarMenu";
 
 const Sidebar = () => {
   const [showProjects, setShowProjects] = useState(false);
