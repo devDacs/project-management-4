@@ -1,13 +1,15 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 interface GlobalState {
   isDarkMode: boolean;
   isSidebarCollapsed: boolean;
+  lastActiveProjectTab: string;
 }
 
 const initialState: GlobalState = {
   isDarkMode: false,
   isSidebarCollapsed: false,
+  lastActiveProjectTab: "Board",
 };
 
 const reducers = {
@@ -18,6 +20,13 @@ const reducers = {
   toggleSidebarCollapsed: (state: GlobalState) => {
     state.isSidebarCollapsed = !state.isSidebarCollapsed;
   },
+
+  setActiveProjectTab: (
+    state: GlobalState,
+    { payload }: PayloadAction<string>,
+  ) => {
+    state.lastActiveProjectTab = payload;
+  },
 };
 
 const globalSlice = createSlice({
@@ -26,6 +35,7 @@ const globalSlice = createSlice({
   reducers,
 });
 
-export const { toggleDarkMode, toggleSidebarCollapsed } = globalSlice.actions;
+export const { toggleDarkMode, toggleSidebarCollapsed, setActiveProjectTab } =
+  globalSlice.actions;
 
 export default globalSlice.reducer;
