@@ -4,7 +4,7 @@ import { useGetUsersQuery } from "..";
 import Header from "@/components/ui/Header";
 import DataTable from "@/components/ui/DataTable";
 import type { GridColDef } from "@mui/x-data-grid";
-import Image from "next/image";
+import Avatar from "@/components/ui/Avatar";
 import { useAppSelector } from "@/store/hooks";
 
 const columns: GridColDef[] = [
@@ -16,15 +16,7 @@ const columns: GridColDef[] = [
     width: 100,
     renderCell: ({ value, row: { username } }) => (
       <div className="flex h-full w-full items-center justify-center">
-        <div className="h-9 w-9">
-          <Image
-            src={`/${value}`}
-            alt={username}
-            width={100}
-            height={50}
-            className="h-full rounded-full object-cover"
-          />
-        </div>
+        <Avatar src={value} alt={username} />
       </div>
     ),
   },
