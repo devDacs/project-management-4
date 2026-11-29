@@ -1,12 +1,5 @@
 import { cn } from "@/lib/utils";
-import { LucideIcon } from "lucide-react";
-
-export type TabButtonProps = {
-  label: string;
-  icon: LucideIcon;
-  activeTab: string;
-  setActiveTab: (tab: string) => void;
-};
+import { TabButtonProps } from "./TabButton.types";
 
 const TabButton = ({
   label,

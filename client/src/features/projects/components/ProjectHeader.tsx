@@ -5,10 +5,18 @@ import { useAppDispatch } from "@/store/hooks";
 import { Clock, Filter, Grid3X3, List, Share2, Table } from "lucide-react";
 import TabButton from "./TabButton";
 import { setActiveProjectTab } from "@/store/slices/globalSlice";
+import { PartialTabButtonProps } from "./TabButton.types";
 
 type Props = {
   activeTab: string;
 };
+
+const tabs: PartialTabButtonProps[] = [
+  { label: "Board", icon: Grid3X3 },
+  { label: "List", icon: List },
+  { label: "Timeline", icon: Clock },
+  { label: "Table", icon: Table },
+];
 
 const ProjectHeader = ({ activeTab }: Props) => {
   const dispatch = useAppDispatch();
@@ -22,30 +30,15 @@ const ProjectHeader = ({ activeTab }: Props) => {
       {/* TABS */}
       <div className="flex flex-wrap-reverse gap-2 border-y border-gray-200 pb-[8px] pt-2 dark:border-stroke-dark md:items-center">
         <div className="flex flex-1 items-center gap-2 md:gap-4">
-          <TabButton
-            label="Board"
-            icon={Grid3X3}
-            setActiveTab={(tab) => dispatch(setActiveProjectTab(tab))}
-            activeTab={activeTab}
-          />
-          <TabButton
-            label="List"
-            icon={List}
-            setActiveTab={(tab) => dispatch(setActiveProjectTab(tab))}
-            activeTab={activeTab}
-          />
-          <TabButton
-            label="Timeline"
-            icon={Clock}
-            setActiveTab={(tab) => dispatch(setActiveProjectTab(tab))}
-            activeTab={activeTab}
-          />
-          <TabButton
-            label="Table"
-            icon={Table}
-            setActiveTab={(tab) => dispatch(setActiveProjectTab(tab))}
-            activeTab={activeTab}
-          />
+          {tabs.map(({ label, icon }) => (
+            <TabButton
+              key={label}
+              label={label}
+              icon={icon}
+              setActiveTab={() => dispatch(setActiveProjectTab(label))}
+              activeTab={activeTab}
+            />
+          ))}
         </div>
 
         <div className="flex items-center gap-2">
