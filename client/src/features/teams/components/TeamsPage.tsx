@@ -4,7 +4,7 @@ import DataTable from "@/components/ui/DataTable";
 import Header from "@/components/ui/Header";
 import { useGetTeamsQuery } from "..";
 import type { GridColDef } from "@mui/x-data-grid";
-import Image from "next/image";
+import Avatar from "@/components/ui/Avatar";
 import { useAppSelector } from "@/store/hooks";
 
 const columns: GridColDef[] = [
@@ -19,15 +19,10 @@ const columns: GridColDef[] = [
         {!teamProductOwner ? (
           "Unassigned"
         ) : (
-          <div className="h-9 w-9">
-            <Image
-              src={`/${teamProductOwner.profilePictureUrl}`}
-              alt={teamProductOwner.username}
-              width={100}
-              height={50}
-              className="h-full rounded-full object-cover"
-            />
-          </div>
+          <Avatar
+            src={teamProductOwner.profilePictureUrl}
+            alt={teamProductOwner.username}
+          />
         )}
       </div>
     ),
@@ -41,15 +36,10 @@ const columns: GridColDef[] = [
         {!teamProjectManager ? (
           "Unassigned"
         ) : (
-          <div className="h-9 w-9">
-            <Image
-              src={`/${teamProjectManager.profilePictureUrl}`}
-              alt={teamProjectManager.username}
-              width={100}
-              height={50}
-              className="h-full rounded-full object-cover"
-            />
-          </div>
+          <Avatar
+            src={teamProjectManager.profilePictureUrl}
+            alt={teamProjectManager.username}
+          />
         )}
       </div>
     ),
