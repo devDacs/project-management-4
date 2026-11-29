@@ -2,6 +2,7 @@ import React from "react";
 import { useGetProjectsQuery } from "..";
 import { SidebarItem } from "@/components/layout/Sidebar";
 import { Briefcase } from "lucide-react";
+import { ROUTES } from "@/constants/routes";
 
 const ProjectSidebarList = () => {
   const { data = [], isLoading, isError } = useGetProjectsQuery();
@@ -16,7 +17,7 @@ const ProjectSidebarList = () => {
         <SidebarItem
           key={id}
           label={name}
-          href={`/projects/${id}`}
+          href={ROUTES.projectDetails(id)}
           icon={Briefcase}
         />
       ))}

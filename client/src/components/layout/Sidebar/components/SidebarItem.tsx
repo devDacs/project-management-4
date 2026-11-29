@@ -1,3 +1,4 @@
+import { ROUTES } from "@/constants/routes";
 import { cn } from "@/lib/utils";
 import { LucideIcon } from "lucide-react";
 import Link from "next/link";
@@ -13,7 +14,8 @@ export type SidebarItemProps = {
 const SidebarItem = ({ label, icon: Icon, href }: SidebarItemProps) => {
   const pathname = usePathname();
   const isActive =
-    pathname === href || (pathname === "/dashboard" && href === "/");
+    pathname === href ||
+    (pathname === ROUTES.DASHBOARD && href === ROUTES.HOME);
 
   return (
     <Link href={href} className="w-full">

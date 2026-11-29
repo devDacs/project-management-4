@@ -1,3 +1,4 @@
+import { ROUTES } from "@/constants/routes";
 import { cn } from "@/lib/utils";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import {
@@ -62,7 +63,7 @@ const Navbar = () => {
 
         {/* Settings */}
         <Link
-          href="/settings"
+          href={ROUTES.SETTINGS}
           className={cn(
             "h-min w-min rounded p-2",
             isDarkMode ? "dark:hover:bg-gray-700" : "hover:bg-gray-100",

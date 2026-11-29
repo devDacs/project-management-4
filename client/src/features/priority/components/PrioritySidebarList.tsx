@@ -1,4 +1,5 @@
 import type { SidebarItemProps } from "@/components/layout/Sidebar";
+import { ROUTES } from "@/constants/routes";
 import {
   AlertCircle,
   AlertOctagon,
@@ -10,11 +11,11 @@ import { SidebarItem } from "@/components/layout/Sidebar";
 import React from "react";
 
 const menuItems: SidebarItemProps[] = [
-  { label: "Urgent", href: "/priority/urgent", icon: AlertCircle },
-  { label: "High", href: "/priority/high", icon: ShieldAlert },
-  { label: "Medium", href: "/priority/medium", icon: AlertTriangle },
-  { label: "Low", href: "/priority/low", icon: AlertOctagon },
-  { label: "Backlog", href: "/priority/backlog", icon: Layers3 },
+  { label: "Urgent", href: ROUTES.PRIORITY_URGENT, icon: AlertCircle },
+  { label: "High", href: ROUTES.PRIORITY_HIGH, icon: ShieldAlert },
+  { label: "Medium", href: ROUTES.PRIORITY_MEDIUM, icon: AlertTriangle },
+  { label: "Low", href: ROUTES.PRIORITY_LOW, icon: AlertOctagon },
+  { label: "Backlog", href: ROUTES.PRIORITY_BACKLOG, icon: Layers3 },
 ];
 
 const PrioritySidebarList = () => {

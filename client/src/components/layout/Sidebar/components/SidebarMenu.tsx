@@ -9,14 +9,15 @@ import {
   Users,
 } from "lucide-react";
 import SidebarItem from "./SidebarItem";
+import { ROUTES } from "@/constants/routes";
 
 const menuItems: SidebarItemProps[] = [
-  { label: "Dashboard", href: "/", icon: LayoutDashboard },
-  { label: "Timeline", href: "/timeline", icon: Briefcase },
-  { label: "Search", href: "/search", icon: Search },
-  { label: "Settings", href: "/settings", icon: Settings },
-  { label: "Users", href: "/users", icon: User },
-  { label: "Teams", href: "/teams", icon: Users },
+  { label: "Dashboard", href: ROUTES.HOME, icon: LayoutDashboard },
+  { label: "Timeline", href: ROUTES.TIMELINE, icon: Briefcase },
+  { label: "Search", href: ROUTES.SEARCH, icon: Search },
+  { label: "Settings", href: ROUTES.SETTINGS, icon: Settings },
+  { label: "Users", href: ROUTES.USERS, icon: User },
+  { label: "Teams", href: ROUTES.TEAMS, icon: Users },
 ];
 
 const SidebarMenu = () => {
