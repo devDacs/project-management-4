@@ -6,6 +6,7 @@ import morgan from "morgan";
 
 /* ROUTE IMPORTS */
 import projectRoutes from "./routes/projectRoutes.js";
+import userRoutes from "./routes/userRoutes.js";
 
 /* CONFIGURATION */
 const app = express();
@@ -28,6 +29,7 @@ app.use(cors());
 
 /* ROUTES */
 app.use("/projects", projectRoutes);
+app.use("/users", userRoutes);
 
 /* START SERVER */
 app.listen(port, "0.0.0.0", () => {
