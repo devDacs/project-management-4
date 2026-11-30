@@ -6,7 +6,7 @@ import { LockIcon, X } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-import { PrioritySidebarList } from "@/features/priority";
+import { PrioritySidebarList } from "@/features/tasks";
 import { ProjectSidebarList } from "@/features/projects";
 import Accordion from "./components/Accordion";
 import SidebarMenu from "./components/SidebarMenu";
