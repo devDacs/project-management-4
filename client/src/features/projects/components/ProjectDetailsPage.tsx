@@ -2,7 +2,7 @@
 
 import { useAppSelector } from "@/store/hooks";
 import ProjectHeader from "./ProjectHeader";
-import { Board, List, Timeline } from "@/features/tasks";
+import { Board, List, Table, Timeline } from "@/features/tasks";
 
 type Props = {
   id: string;
@@ -22,6 +22,8 @@ const ProjectDetailsPage = ({ id }: Props) => {
       {activeTab == "List" && <List />}
 
       {activeTab == "Timeline" && <Timeline />}
+
+      {activeTab == "Table" && <Table />}
     </>
   );
 };
