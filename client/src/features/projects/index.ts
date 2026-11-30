@@ -4,5 +4,6 @@ export { default as ProjectTimelinePage } from "./components/ProjectTimelinePage
 export { default as ProjectDetailsPage } from "./components/ProjectDetailsPage";
 
 /* Types */
+export type { Project } from "./types/project.types";
 
 /* RTK Query */
