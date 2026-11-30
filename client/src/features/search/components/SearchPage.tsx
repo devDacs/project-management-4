@@ -6,6 +6,7 @@ import { debounce } from "lodash";
 import Header from "@/components/ui/Header";
 import { TaskCard } from "@/features/tasks";
 import { ProjectCard } from "@/features/projects";
+import { UserCard } from "@/features/users";
 
 const SearchPage = () => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -63,6 +64,14 @@ const SearchPage = () => {
 
             {searchResults.projects.map((project) => (
               <ProjectCard key={project.id} project={project} />
+            ))}
+
+            {searchResults.users && searchResults.users.length > 0 && (
+              <Header name="Users" isSmallText />
+            )}
+
+            {searchResults.users.map((user) => (
+              <UserCard key={user.id} user={user} />
             ))}
           </div>
         )}
