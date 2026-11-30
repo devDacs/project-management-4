@@ -9,6 +9,7 @@ import projectRoutes from "./routes/projectRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
 import teamRoutes from "./routes/teamRoutes.js";
 import taskRoutes from "./routes/taskRoutes.js";
+import searchRoutes from "./routes/searchRoutes.js";
 
 /* CONFIGURATION */
 const app = express();
@@ -34,6 +35,7 @@ app.use("/projects", projectRoutes);
 app.use("/users", userRoutes);
 app.use("/teams", teamRoutes);
 app.use("/tasks", taskRoutes);
+app.use("/search", searchRoutes);
 
 /* START SERVER */
 app.listen(port, "0.0.0.0", () => {
