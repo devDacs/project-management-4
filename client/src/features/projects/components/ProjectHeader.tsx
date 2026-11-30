@@ -2,10 +2,21 @@
 
 import Header from "@/components/ui/Header";
 import { useAppDispatch } from "@/store/hooks";
-import { Clock, Filter, Grid3X3, List, Share2, Table } from "lucide-react";
+import {
+  Clock,
+  Filter,
+  Grid3X3,
+  List,
+  PlusSquare,
+  Share2,
+  Table,
+} from "lucide-react";
 import TabButton from "./TabButton";
 import { setActiveProjectTab } from "@/store/slices/globalSlice";
 import { PartialTabButtonProps } from "./TabButton.types";
+import NewProjectModal from "./NewProjectModal";
+import { useState } from "react";
+import Button from "@/components/ui/Button";
 
 type Props = {
   activeTab: string;
@@ -19,12 +30,31 @@ const tabs: PartialTabButtonProps[] = [
 ];
 
 const ProjectHeader = ({ activeTab }: Props) => {
+  const [isModalNewProjectOpen, setIsModalNewProjectOpen] = useState(false);
+
   const dispatch = useAppDispatch();
 
   return (
     <div className="px-4 xl:px-6">
+      {/* MODAL NEW PROJECT */}
+      <NewProjectModal
+        isOpen={isModalNewProjectOpen}
+        onClose={() => setIsModalNewProjectOpen(false)}
+      />
+
       <div className="py-6 lg:pb-4 lg:pt-8">
-        <Header name="Product Design Development" />
+        <Header
+          name="Product Design Development"
+          buttonComponent={
+            <Button
+              label="New Boards"
+              icon={PlusSquare}
+              iconStyles="mr-2 h-5 w-5"
+              withLabel
+              onClick={() => setIsModalNewProjectOpen(true)}
+            />
+          }
+        />
       </div>
 
       {/* TABS */}
