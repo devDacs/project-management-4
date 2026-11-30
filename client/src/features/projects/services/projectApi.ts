@@ -1,14 +1,22 @@
 import { baseApi } from "@/store/services/baseApi";
-import type { Project } from "../types/project.types";
+import type { CreateProjectRequest, Project } from "../types/project.types";
 
 const projectApi = baseApi.injectEndpoints({
-  endpoints: ({ query }) => ({
+  endpoints: ({ query, mutation }) => ({
     getProjects: query<Project[], void>({
       query: () => "projects",
       providesTags: ["Projects"],
       transformResponse: ({ data }) => data,
     }),
+    createProject: mutation<Project, CreateProjectRequest>({
+      query: (project) => ({
+        url: "projects",
+        method: "POST",
+        body: project,
+      }),
+      invalidatesTags: ["Projects"],
+    }),
   }),
 });
 
-export const { useGetProjectsQuery } = projectApi;
+export const { useGetProjectsQuery, useCreateProjectMutation } = projectApi;

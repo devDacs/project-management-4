@@ -5,3 +5,10 @@ export interface Project {
   startDate: string | null;
   endDate: string | null;
 }
+
+export interface CreateProjectRequest {
+  name: string;
+  description?: string;
+  startDate: string;
+  endDate: string;
+}
