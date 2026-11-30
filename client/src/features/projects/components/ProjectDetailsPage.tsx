@@ -21,7 +21,7 @@ const ProjectDetailsPage = ({ id }: Props) => {
 
       {activeTab == "List" && <List />}
 
-      {activeTab == "Timeline" && <Timeline />}
+      {activeTab == "Timeline" && <Timeline id={id} />}
 
       {activeTab == "Table" && <Table />}
     </>
