@@ -5,6 +5,7 @@ import { useSearchQuery } from "../services/searchApi";
 import { debounce } from "lodash";
 import Header from "@/components/ui/Header";
 import { TaskCard } from "@/features/tasks";
+import { ProjectCard } from "@/features/projects";
 
 const SearchPage = () => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -54,6 +55,14 @@ const SearchPage = () => {
 
             {searchResults.tasks.map((task) => (
               <TaskCard key={task.id} task={task} />
+            ))}
+
+            {searchResults.projects && searchResults.projects.length > 0 && (
+              <Header name="Projects" isSmallText />
+            )}
+
+            {searchResults.projects.map((project) => (
+              <ProjectCard key={project.id} project={project} />
             ))}
           </div>
         )}
