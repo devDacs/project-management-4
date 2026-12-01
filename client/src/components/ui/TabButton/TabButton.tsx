@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { TabButtonProps } from "./TabButton.types";
+import type { TabButtonProps } from "./TabButton.types";
 
 const TabButton = ({
   label,

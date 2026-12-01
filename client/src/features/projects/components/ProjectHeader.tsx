@@ -11,9 +11,9 @@ import {
   Share2,
   Table,
 } from "lucide-react";
-import TabButton from "./TabButton";
+import TabButton from "@/components/ui/TabButton/TabButton";
 import { setActiveProjectTab } from "@/store/slices/globalSlice";
-import { PartialTabButtonProps } from "./TabButton.types";
+import type { PartialTabButtonProps } from "@/components/ui/TabButton";
 import NewProjectModal from "./NewProjectModal";
 import { useState } from "react";
 import Button from "@/components/ui/Button";
