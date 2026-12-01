@@ -4,12 +4,14 @@ interface GlobalState {
   isDarkMode: boolean;
   isSidebarCollapsed: boolean;
   lastActiveProjectTab: string;
+  lastActivePriorityTab: string;
 }
 
 const initialState: GlobalState = {
   isDarkMode: false,
   isSidebarCollapsed: false,
   lastActiveProjectTab: "Board",
+  lastActivePriorityTab: "List",
 };
 
 const reducers = {
@@ -27,6 +29,13 @@ const reducers = {
   ) => {
     state.lastActiveProjectTab = payload;
   },
+
+  setActivePriorityTab: (
+    state: GlobalState,
+    { payload }: PayloadAction<string>,
+  ) => {
+    state.lastActivePriorityTab = payload;
+  },
 };
 
 const globalSlice = createSlice({
@@ -35,7 +44,11 @@ const globalSlice = createSlice({
   reducers,
 });
 
-export const { toggleDarkMode, toggleSidebarCollapsed, setActiveProjectTab } =
-  globalSlice.actions;
+export const {
+  toggleDarkMode,
+  toggleSidebarCollapsed,
+  setActiveProjectTab,
+  setActivePriorityTab,
+} = globalSlice.actions;
 
 export default globalSlice.reducer;
