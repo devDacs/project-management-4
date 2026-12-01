@@ -63,3 +63,17 @@ export interface UserTask extends TaskWithOptionalRelations {
   author: User;
   assignee: User | null;
 }
+
+export interface CreateTaskRequest {
+  title: string;
+  description?: string;
+  status: TaskStatus;
+  priority: TaskPriority;
+  tags?: string;
+  startDate?: string;
+  dueDate?: string;
+  points?: number;
+  projectId: number;
+  authorUserId: number;
+  assignedUserId?: number;
+}

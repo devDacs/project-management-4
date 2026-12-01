@@ -1,9 +1,14 @@
 import { baseApi } from "@/store/services/baseApi";
-import type { ProjectTask, UserTask } from "../types/task.types";
+import type {
+  CreateTaskRequest,
+  ProjectTask,
+  Task,
+  UserTask,
+} from "../types/task.types";
 import type { ApiResponse } from "@/types";
 
 const taskApi = baseApi.injectEndpoints({
-  endpoints: ({ query }) => ({
+  endpoints: ({ query, mutation }) => ({
     getTasksByProjectId: query<ProjectTask[], { projectId: number }>({
       query: ({ projectId }) => `tasks/project/${projectId}`,
       providesTags: (result) =>
@@ -22,8 +27,19 @@ const taskApi = baseApi.injectEndpoints({
           : [{ type: "Tasks" as const, id: userId }],
       transformResponse: (response: ApiResponse<UserTask[]>) => response.data,
     }),
+    createTask: mutation<Task, CreateTaskRequest>({
+      query: (task) => ({
+        url: "tasks",
+        method: "POST",
+        body: task,
+      }),
+      invalidatesTags: ["Tasks"],
+    }),
   }),
 });
 
-export const { useGetTasksByProjectIdQuery, useGetTasksByUserIdQuery } =
-  taskApi;
+export const {
+  useGetTasksByProjectIdQuery,
+  useGetTasksByUserIdQuery,
+  useCreateTaskMutation,
+} = taskApi;
