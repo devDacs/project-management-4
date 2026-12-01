@@ -8,3 +8,4 @@ export { default as ProjectCard } from "./components/ProjectCard";
 export type { Project } from "./types/project.types";
 
 /* RTK Query */
+export { useGetProjectsQuery } from "./services/projectApi";
