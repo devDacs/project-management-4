@@ -1,5 +1,26 @@
+"use client";
+
+import Header from "@/components/ui/Header";
+import TaskPriorityChart from "./TaskPriorityChart";
+import { useAppSelector } from "@/store/hooks";
+
 const DashboardPage = () => {
-  return <div>DashboardPage</div>;
+  const { isDarkMode } = useAppSelector(({ global }) => global);
+
+  return (
+    <div className="container h-full w-full bg-gray-100 bg-transparent p-8">
+      <Header name="Project Management Dashboard" />
+
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {/* TASK PRIORITY DISTRIBUTION */}
+        <div className="rounded-lg bg-white p-4 shadow dark:bg-dark-secondary">
+          <Header name="Task Priority Distribution" isSmallText />
+
+          <TaskPriorityChart isDarkMode={isDarkMode} />
+        </div>
+      </div>
+    </div>
+  );
 };
 
 export default DashboardPage;
