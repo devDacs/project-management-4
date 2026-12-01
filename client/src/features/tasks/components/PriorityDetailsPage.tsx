@@ -6,6 +6,7 @@ import Table from "./PriorityTableView";
 import List from "./PriorityListView";
 import CreateTaskModal from "./CreateTaskModal";
 import { useState } from "react";
+import { TaskPriority } from "../types/task.types";
 
 type Props = {
   priority: string;
@@ -25,6 +26,7 @@ const PriorityDetailsPage = ({ priority }: Props) => {
       {/* MODAL NEW TASK */}
       <CreateTaskModal
         isOpen={isModalNewTaskOpen}
+        toPriority={priority as TaskPriority}
         onClose={() => setIsModalNewTaskOpen(false)}
       />
 

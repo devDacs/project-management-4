@@ -11,6 +11,7 @@ import { useAppSelector } from "@/store/hooks";
 type Props = {
   projectId?: string | null;
   toStatus?: TaskStatus | null;
+  toPriority?: TaskPriority | null;
   isOpen: boolean;
   onClose: () => void;
 };
@@ -26,6 +27,7 @@ const CreateTaskModal = ({
   isOpen,
   onClose,
   toStatus = null,
+  toPriority = null,
 }: Props) => {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -60,7 +62,8 @@ const CreateTaskModal = ({
         title: title.trim(),
         description: description.trim(),
         status: toStatus ?? TaskStatus[status as keyof typeof TaskStatus],
-        priority: TaskPriority[priority as keyof typeof TaskPriority],
+        priority:
+          toPriority ?? TaskPriority[priority as keyof typeof TaskPriority],
         tags: tags.trim(),
         startDate: formattedStartDate,
         dueDate: formattedDueDate,
@@ -80,7 +83,7 @@ const CreateTaskModal = ({
       (projectId || selectedProjectId) &&
       title.trim() &&
       (status || toStatus) &&
-      priority &&
+      (priority || toPriority) &&
       startDate &&
       dueDate &&
       authorUserId.trim()
@@ -89,7 +92,7 @@ const CreateTaskModal = ({
 
   return (
     <Modal
-      name={`Create New Task ${toStatus ? `(${toStatus})` : ""}`}
+      name={`Create New Task ${toStatus ? `(${toStatus})` : ""} ${toPriority ? `(${toPriority})` : ""}`}
       isOpen={isOpen}
       onClose={onClose}
       isSidebarCollapsed={isSidebarCollapsed}
@@ -129,18 +132,20 @@ const CreateTaskModal = ({
               ))}
             </select>
           )}
-          <select
-            className={SELECT_STYLES}
-            value={priority}
-            onChange={(e) => setPriority(e.target.value)}
-          >
-            <option value="">Select Priority</option>
-            {Object.entries(TaskPriority).map(([key, value]) => (
-              <option key={key} value={key}>
-                {value}
-              </option>
-            ))}
-          </select>
+          {!toPriority && (
+            <select
+              className={SELECT_STYLES}
+              value={priority}
+              onChange={(e) => setPriority(e.target.value)}
+            >
+              <option value="">Select Priority</option>
+              {Object.entries(TaskPriority).map(([key, value]) => (
+                <option key={key} value={key}>
+                  {value}
+                </option>
+              ))}
+            </select>
+          )}
         </div>
         <input
           type="text"
