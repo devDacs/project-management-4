@@ -7,7 +7,7 @@ import DataTable from "@/components/ui/DataTable";
 import type { GridColDef } from "@mui/x-data-grid";
 import { format } from "date-fns";
 import type { UserTask } from "../types/task.types";
-import { TaskStatus } from "../types/task.types";
+import { TaskPriority, TaskStatus } from "../types/task.types";
 import { TASK_STATUS_COLORS } from "../constants/task.constants";
 import Button from "@/components/ui/Button";
 
@@ -61,6 +61,16 @@ const columns: GridColDef[] = [
   },
 ];
 
+const getPriority = (priority: TaskPriority) => {
+  if (priority === TaskPriority.High) {
+    return "High-priority";
+  }
+  if (priority === TaskPriority.Low) {
+    return "Low-priority";
+  }
+  return priority;
+};
+
 const PriorityTableView = ({ userId, priority, onAddNewTask }: Props) => {
   const { isDarkMode } = useAppSelector(({ global }) => global);
 
@@ -82,7 +92,7 @@ const PriorityTableView = ({ userId, priority, onAddNewTask }: Props) => {
     <div className="h-[540px] w-full px-4 pb-8 xl:px-6">
       <div className="pt-5">
         <Header
-          name="Project Tasks Table"
+          name={`Project Tasks Table (${getPriority(priority as TaskPriority)})`}
           buttonComponent={
             <Button label="Add New Task" onClick={onAddNewTask} />
           }
