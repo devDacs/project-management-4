@@ -8,3 +8,7 @@ export { default as TaskCard } from "./components/TaskCard";
 
 /* Types */
 export type { Task } from "./types/task.types";
+export { TaskPriority } from "./types/task.types";
+
+/* RTK Query */
+export { useGetTasksByProjectIdQuery } from "./services/taskApi";
