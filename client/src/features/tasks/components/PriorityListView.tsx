@@ -3,6 +3,7 @@
 import Header from "@/components/ui/Header";
 import { useGetTasksByUserIdQuery } from "../services/taskApi";
 import type { UserTask } from "../types/task.types";
+import { TaskPriority } from "../types/task.types";
 import TaskCard from "./TaskCard";
 import Button from "@/components/ui/Button";
 
@@ -10,6 +11,16 @@ type Props = {
   userId: string;
   priority: string;
   onAddNewTask: () => void;
+};
+
+const getPriority = (priority: TaskPriority) => {
+  if (priority === TaskPriority.High) {
+    return "High-priority";
+  }
+  if (priority === TaskPriority.Low) {
+    return "Low-priority";
+  }
+  return priority;
 };
 
 const PriorityListView = ({ userId, priority, onAddNewTask }: Props) => {
@@ -31,7 +42,7 @@ const PriorityListView = ({ userId, priority, onAddNewTask }: Props) => {
     <div className="px-4 pb-8 xl:px-6">
       <div className="pt-5">
         <Header
-          name="Project Tasks List"
+          name={`Project Tasks List (${getPriority(priority as TaskPriority)})`}
           buttonComponent={
             <Button label="Add New Task" onClick={onAddNewTask} />
           }
