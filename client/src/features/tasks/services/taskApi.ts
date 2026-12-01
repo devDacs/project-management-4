@@ -3,8 +3,8 @@ import type { ProjectTask, UserTask } from "../types/task.types";
 
 const taskApi = baseApi.injectEndpoints({
   endpoints: ({ query }) => ({
-    getTasksByProjectId: query<ProjectTask[], { id: number }>({
-      query: ({ id }) => `tasks/project/${id}`,
+    getTasksByProjectId: query<ProjectTask[], { projectId: number }>({
+      query: ({ projectId }) => `tasks/project/${projectId}`,
       providesTags: (result) =>
         result
           ? result.map(({ id }) => ({ type: "Tasks" as const, id }))

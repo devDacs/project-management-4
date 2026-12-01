@@ -25,7 +25,7 @@ const TimelineView = ({ id }: Props) => {
     data: tasks = [],
     isLoading,
     isError,
-  } = useGetTasksByProjectIdQuery({ id: Number(id) });
+  } = useGetTasksByProjectIdQuery({ projectId: Number(id) });
 
   const ganttTasks = useMemo(() => {
     return tasks.map(({ startDate, dueDate, title: name, id, points }) => ({

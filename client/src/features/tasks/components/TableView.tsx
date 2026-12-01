@@ -103,7 +103,7 @@ const TableView = ({ id }: Props) => {
     data: tasks = [],
     isLoading,
     isError,
-  } = useGetTasksByProjectIdQuery({ id: Number(id) });
+  } = useGetTasksByProjectIdQuery({ projectId: Number(id) });
 
   if (isLoading) return <div>Loading tasks...</div>;
 

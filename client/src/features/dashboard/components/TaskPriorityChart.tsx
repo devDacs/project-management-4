@@ -23,7 +23,7 @@ const TaskPriorityChart = ({ id = "1", isDarkMode = false }: Props) => {
     data: tasks = [],
     isLoading,
     isError,
-  } = useGetTasksByProjectIdQuery({ id: Number(id) });
+  } = useGetTasksByProjectIdQuery({ projectId: Number(id) });
 
   const chartColors = isDarkMode
     ? {
