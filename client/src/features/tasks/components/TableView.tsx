@@ -14,7 +14,7 @@ import {
 } from "../constants/task.constants";
 
 type Props = {
-  id: string;
+  projectId: string;
 };
 
 const columns: GridColDef[] = [
@@ -96,14 +96,14 @@ const columns: GridColDef[] = [
   },
 ];
 
-const TableView = ({ id }: Props) => {
+const TableView = ({ projectId }: Props) => {
   const { isDarkMode } = useAppSelector(({ global }) => global);
 
   const {
     data: tasks = [],
     isLoading,
     isError,
-  } = useGetTasksByProjectIdQuery({ projectId: Number(id) });
+  } = useGetTasksByProjectIdQuery({ projectId: Number(projectId) });
 
   if (isLoading) return <div>Loading tasks...</div>;
 

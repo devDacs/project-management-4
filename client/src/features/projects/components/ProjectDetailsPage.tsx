@@ -23,7 +23,7 @@ const ProjectDetailsPage = ({ id }: Props) => {
 
       {activeTab == "Timeline" && <Timeline projectId={id} />}
 
-      {activeTab == "Table" && <Table id={id} />}
+      {activeTab == "Table" && <Table projectId={id} />}
     </>
   );
 };
