@@ -1,3 +1,5 @@
+"use client";
+
 import { ROUTES } from "@/constants/routes";
 import { cn } from "@/lib/utils";
 import { LucideIcon } from "lucide-react";
