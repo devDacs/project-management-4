@@ -11,7 +11,7 @@ type Props = {
   onAddNewTask: () => void;
 };
 
-const ListView = ({ projectId, onAddNewTask }: Props) => {
+const ProjectListView = ({ projectId, onAddNewTask }: Props) => {
   const {
     data: tasks = [],
     isLoading,
@@ -42,4 +42,4 @@ const ListView = ({ projectId, onAddNewTask }: Props) => {
   );
 };
 
-export default ListView;
+export default ProjectListView;
