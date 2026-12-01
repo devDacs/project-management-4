@@ -14,16 +14,16 @@ import {
 } from "recharts";
 
 type Props = {
-  id?: string;
+  projectId?: string;
   isDarkMode?: boolean;
 };
 
-const TaskPriorityChart = ({ id = "1", isDarkMode = false }: Props) => {
+const TaskPriorityChart = ({ projectId = "1", isDarkMode = false }: Props) => {
   const {
     data: tasks = [],
     isLoading,
     isError,
-  } = useGetTasksByProjectIdQuery({ projectId: Number(id) });
+  } = useGetTasksByProjectIdQuery({ projectId: Number(projectId) });
 
   const chartColors = isDarkMode
     ? {
