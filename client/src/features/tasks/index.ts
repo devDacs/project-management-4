@@ -3,7 +3,6 @@ export { default as PrioritySidebarList } from "./components/PrioritySidebarList
 export { default as Board } from "./components/BoardView";
 export { default as List } from "./components/ListView";
 export { default as Timeline } from "./components/TimelineView";
-export { default as Table } from "./components/TableView";
 export { default as TaskCard } from "./components/TaskCard";
 export { default as PriorityDetailsPage } from "./components/PriorityDetailsPage";
 export { default as ProjectTable } from "./components/ProjectTableView";

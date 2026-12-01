@@ -1,21 +1,19 @@
 "use client";
 
 import { useAppSelector } from "@/store/hooks";
-import { useGetTasksByProjectIdQuery } from "../services/taskApi";
+import { useGetTasksByUserIdQuery } from "../services/taskApi";
 import Header from "@/components/ui/Header";
 import DataTable from "@/components/ui/DataTable";
 import type { GridColDef } from "@mui/x-data-grid";
-import Avatar from "@/components/ui/Avatar";
 import { format } from "date-fns";
-import { TaskStatus, TaskPriority } from "../types/task.types";
-import {
-  TASK_PRIORITY_COLORS,
-  TASK_STATUS_COLORS,
-} from "../constants/task.constants";
+import type { UserTask } from "../types/task.types";
+import { TaskStatus } from "../types/task.types";
+import { TASK_STATUS_COLORS } from "../constants/task.constants";
 import Button from "@/components/ui/Button";
 
 type Props = {
-  projectId: string;
+  userId: string;
+  priority: string;
   onAddNewTask: () => void;
 };
 
@@ -43,18 +41,6 @@ const columns: GridColDef[] = [
     ),
   },
   {
-    field: "priority",
-    headerName: "Priority",
-    width: 130,
-    renderCell: ({ value }) => (
-      <span
-        className={`inline-flex rounded-full px-2 text-xs font-semibold leading-5 ${TASK_PRIORITY_COLORS[value as TaskPriority]}`}
-      >
-        {value}
-      </span>
-    ),
-  },
-  {
     field: "tags",
     headerName: "Tags",
     width: 130,
@@ -73,43 +59,24 @@ const columns: GridColDef[] = [
     renderCell: ({ value }) =>
       value ? format(new Date(value), "P") : "Not Set",
   },
-  {
-    field: "author",
-    headerName: "Author",
-    width: 100,
-    renderCell: ({ value }) => (
-      <div className="flex h-full w-full items-center justify-center">
-        <Avatar src={value.profilePictureUrl} alt={value.username} />
-      </div>
-    ),
-  },
-  {
-    field: "assignee",
-    headerName: "Assignee",
-    width: 100,
-    renderCell: ({ value }) =>
-      !value ? (
-        "Unassigned"
-      ) : (
-        <div className="flex h-full w-full items-center justify-center">
-          <Avatar src={value.profilePictureUrl} alt={value.username} />
-        </div>
-      ),
-  },
 ];
 
-const TableView = ({ projectId, onAddNewTask }: Props) => {
+const PriorityTableView = ({ userId, priority, onAddNewTask }: Props) => {
   const { isDarkMode } = useAppSelector(({ global }) => global);
 
   const {
     data: tasks = [],
     isLoading,
     isError,
-  } = useGetTasksByProjectIdQuery({ projectId: Number(projectId) });
+  } = useGetTasksByUserIdQuery({ userId: Number(userId) }, { skip: !userId });
 
   if (isLoading) return <div>Loading tasks...</div>;
 
   if (isError) return <div>Failed to load tasks</div>;
+
+  const filteredTasks = tasks?.filter(
+    ({ priority: taskPriority }: UserTask) => taskPriority === priority,
+  );
 
   return (
     <div className="h-[540px] w-full px-4 pb-8 xl:px-6">
@@ -122,7 +89,7 @@ const TableView = ({ projectId, onAddNewTask }: Props) => {
         />
       </div>
       <DataTable
-        rows={tasks}
+        rows={filteredTasks}
         columns={columns}
         isDarkMode={isDarkMode}
         withToolbar
@@ -131,4 +98,4 @@ const TableView = ({ projectId, onAddNewTask }: Props) => {
   );
 };
 
-export default TableView;
+export default PriorityTableView;
