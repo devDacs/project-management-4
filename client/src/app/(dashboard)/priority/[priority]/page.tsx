@@ -1,3 +1,5 @@
+import { PriorityDetailsPage } from "@/features/tasks";
+
 type Props = {
   params: Promise<{
     priority: string;
@@ -7,5 +9,5 @@ type Props = {
 export default async function Page({ params }: Props) {
   const { priority } = await params;
 
-  return <div>Page</div>;
+  return <PriorityDetailsPage priority={priority} />;
 }
