@@ -6,15 +6,15 @@ import type { ProjectTask } from "../types/task.types";
 import TaskCard from "./TaskCard";
 
 type Props = {
-  id: string;
+  projectId: string;
 };
 
-const ListView = ({ id }: Props) => {
+const ListView = ({ projectId }: Props) => {
   const {
     data: tasks = [],
     isLoading,
     isError,
-  } = useGetTasksByProjectIdQuery({ projectId: Number(id) });
+  } = useGetTasksByProjectIdQuery({ projectId: Number(projectId) });
 
   if (isLoading) return <div>Loading tasks...</div>;
 
