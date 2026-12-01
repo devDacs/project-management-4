@@ -8,12 +8,14 @@ import { useGetTasksByProjectIdQuery } from "../services/taskApi";
 import type { TaskType } from "gantt-task-react/dist/types/public-types";
 import Header from "@/components/ui/Header";
 import GanttChart, { GanttChartDropdown } from "@/components/ui/GanttChart";
+import Button from "@/components/ui/Button";
 
 type Props = {
   projectId: string;
+  onAddNewTask: () => void;
 };
 
-const TimelineView = ({ projectId }: Props) => {
+const TimelineView = ({ projectId, onAddNewTask }: Props) => {
   const [displayOptions, setDisplayOptions] = useState<DisplayOption>({
     viewMode: ViewMode.Month,
     locale: "en-US",
@@ -77,6 +79,10 @@ const TimelineView = ({ projectId }: Props) => {
           barBackgroundColor={isDarkMode ? "#101214" : "#AEB8C2"}
           barBackgroundSelectedColor={isDarkMode ? "#000" : "#9BA1E6"}
         />
+
+        <div className="px-4 pb-5 pt-1">
+          <Button label="Add New Task" onClick={onAddNewTask} />
+        </div>
       </div>
     </div>
   );

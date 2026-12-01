@@ -12,9 +12,11 @@ import {
   TASK_PRIORITY_COLORS,
   TASK_STATUS_COLORS,
 } from "../constants/task.constants";
+import Button from "@/components/ui/Button";
 
 type Props = {
   projectId: string;
+  onAddNewTask: () => void;
 };
 
 const columns: GridColDef[] = [
@@ -96,7 +98,7 @@ const columns: GridColDef[] = [
   },
 ];
 
-const TableView = ({ projectId }: Props) => {
+const TableView = ({ projectId, onAddNewTask }: Props) => {
   const { isDarkMode } = useAppSelector(({ global }) => global);
 
   const {
@@ -112,7 +114,12 @@ const TableView = ({ projectId }: Props) => {
   return (
     <div className="h-[540px] w-full px-4 pb-8 xl:px-6">
       <div className="pt-5">
-        <Header name="Project Tasks Table" />
+        <Header
+          name="Project Tasks Table"
+          buttonComponent={
+            <Button label="Add New Task" onClick={onAddNewTask} />
+          }
+        />
       </div>
       <DataTable
         rows={tasks}
