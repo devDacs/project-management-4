@@ -3,6 +3,7 @@
 import Header from "@/components/ui/Header";
 import TaskPriorityChart from "./TaskPriorityChart";
 import { useAppSelector } from "@/store/hooks";
+import ProjectStatusChart from "./ProjectStatusChart";
 
 const DashboardPage = () => {
   const { isDarkMode } = useAppSelector(({ global }) => global);
@@ -17,6 +18,13 @@ const DashboardPage = () => {
           <Header name="Task Priority Distribution" isSmallText />
 
           <TaskPriorityChart isDarkMode={isDarkMode} />
+        </div>
+
+        {/* PROJECT STATUS */}
+        <div className="rounded-lg bg-white p-4 shadow dark:bg-dark-secondary">
+          <Header name="Project Status" isSmallText />
+
+          <ProjectStatusChart />
         </div>
       </div>
     </div>
