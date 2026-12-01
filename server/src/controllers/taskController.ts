@@ -34,3 +34,37 @@ export const getTasksByProjectId = async (
     res.status(500).json({ message: `Error retrieving tasks: ${message}` });
   }
 };
+
+export const getTasksByUserId = async (
+  req: Request,
+  res: Response,
+): Promise<void> => {
+  const userId = Number(req.params.id);
+
+  if (!Number.isInteger(userId) || userId <= 0) {
+    res.status(400).json({
+      message: "Invalid user ID",
+    });
+    return;
+  }
+
+  try {
+    const data = await prisma.task.findMany({
+      where: {
+        OR: [{ authorUserId: userId }, { assignedUserId: userId }],
+      },
+      include: {
+        author: true,
+        assignee: true,
+      },
+    });
+
+    res.json({ success: true, data });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : "Unknown error";
+
+    res
+      .status(500)
+      .json({ message: `Error retrieving user's tasks: ${message}` });
+  }
+};
