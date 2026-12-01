@@ -10,10 +10,10 @@ import Header from "@/components/ui/Header";
 import GanttChart, { GanttChartDropdown } from "@/components/ui/GanttChart";
 
 type Props = {
-  id: string;
+  projectId: string;
 };
 
-const TimelineView = ({ id }: Props) => {
+const TimelineView = ({ projectId }: Props) => {
   const [displayOptions, setDisplayOptions] = useState<DisplayOption>({
     viewMode: ViewMode.Month,
     locale: "en-US",
@@ -25,7 +25,7 @@ const TimelineView = ({ id }: Props) => {
     data: tasks = [],
     isLoading,
     isError,
-  } = useGetTasksByProjectIdQuery({ projectId: Number(id) });
+  } = useGetTasksByProjectIdQuery({ projectId: Number(projectId) });
 
   const ganttTasks = useMemo(() => {
     return tasks.map(({ startDate, dueDate, title: name, id, points }) => ({
