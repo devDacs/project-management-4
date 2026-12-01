@@ -58,3 +58,8 @@ export interface TaskComment {
   taskId: number;
   userId: number;
 }
+
+export interface UserTask extends TaskWithOptionalRelations {
+  author: User;
+  assignee: User | null;
+}
