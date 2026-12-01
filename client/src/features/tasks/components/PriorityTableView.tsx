@@ -94,7 +94,10 @@ const PriorityTableView = ({ userId, priority, onAddNewTask }: Props) => {
         <Header
           name={`Project Tasks Table (${getPriority(priority as TaskPriority)})`}
           buttonComponent={
-            <Button label="Add New Task" onClick={onAddNewTask} />
+            <Button
+              label={`Add New ${getPriority(priority as TaskPriority)} Task`}
+              onClick={onAddNewTask}
+            />
           }
         />
       </div>
