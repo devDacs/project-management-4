@@ -12,9 +12,9 @@ const taskApi = baseApi.injectEndpoints({
 
       transformResponse: ({ data }) => data,
     }),
-    getTasksByUserId: query<UserTask[], { id: number }>({
-      query: ({ id }) => `tasks/user/${id}`,
-      providesTags: (result, _, { id: userId }) =>
+    getTasksByUserId: query<UserTask[], { userId: number }>({
+      query: ({ userId }) => `tasks/user/${userId}`,
+      providesTags: (result, _, { userId }) =>
         result
           ? result.map(({ id }) => ({ type: "Tasks" as const, id }))
           : [{ type: "Tasks" as const, id: userId }],

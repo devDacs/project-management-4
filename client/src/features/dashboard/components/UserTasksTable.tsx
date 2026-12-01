@@ -67,7 +67,7 @@ const UserTasksTable = ({ isDarkMode = false }: Props) => {
     data: tasks = [],
     isLoading,
     isError,
-  } = useGetTasksByUserIdQuery({ id: userId! }, { skip: !userId });
+  } = useGetTasksByUserIdQuery({ userId: userId! }, { skip: !userId });
 
   if (isError) return <div>Failed to load user task table</div>;
 
