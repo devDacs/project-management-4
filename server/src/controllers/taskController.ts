@@ -2,10 +2,10 @@ import type { Request, Response } from "express";
 import { prisma } from "../lib/prisma.js";
 
 export const getTasksByProjectId = async (
-  req: Request,
+  req: Request<{ projectId: string }>,
   res: Response,
 ): Promise<void> => {
-  const projectId = Number(req.params.id);
+  const projectId = Number(req.params.projectId);
 
   if (!Number.isInteger(projectId) || projectId <= 0) {
     res.status(400).json({
@@ -36,10 +36,10 @@ export const getTasksByProjectId = async (
 };
 
 export const getTasksByUserId = async (
-  req: Request,
+  req: Request<{ userId: string }>,
   res: Response,
 ): Promise<void> => {
-  const userId = Number(req.params.id);
+  const userId = Number(req.params.userId);
 
   if (!Number.isInteger(userId) || userId <= 0) {
     res.status(400).json({

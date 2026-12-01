@@ -6,7 +6,7 @@ import {
 
 const router = Router();
 
-router.get("/project/:id", getTasksByProjectId);
-router.get("/user/:id", getTasksByUserId);
+router.get("/project/:projectId", getTasksByProjectId);
+router.get("/user/:userId", getTasksByUserId);
 
 export default router;
