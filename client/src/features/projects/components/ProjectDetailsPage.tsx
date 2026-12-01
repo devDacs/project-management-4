@@ -2,7 +2,7 @@
 
 import { useAppSelector } from "@/store/hooks";
 import ProjectHeader from "./ProjectHeader";
-import { Board, List, Table, Timeline } from "@/features/tasks";
+import { Board, List, ProjectTable as Table, Timeline } from "@/features/tasks";
 import CreateTaskModal from "@/features/tasks/components/CreateTaskModal";
 import { useState } from "react";
 
