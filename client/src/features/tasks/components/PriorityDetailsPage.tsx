@@ -7,6 +7,7 @@ import List from "./PriorityListView";
 import CreateTaskModal from "./CreateTaskModal";
 import { useState } from "react";
 import { TaskPriority } from "../types/task.types";
+import { useGetAuthUserQuery } from "@/features/users";
 
 type Props = {
   priority: string;
@@ -19,7 +20,9 @@ const PriorityDetailsPage = ({ priority }: Props) => {
     ({ global }) => global,
   );
 
-  const userId = "1";
+  const { data: currentUser } = useGetAuthUserQuery({});
+
+  const userId = currentUser?.userDetails?.id?.toString() ?? "0";
 
   return (
     <>
