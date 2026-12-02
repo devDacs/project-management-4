@@ -110,3 +110,35 @@ export const createTask = async (
     res.status(500).json({ message: `Error creating a task: ${message}` });
   }
 };
+
+export const updateTaskStatusById = async (
+  req: Request<{ id: string }>,
+  res: Response,
+): Promise<void> => {
+  const id = Number(req.params.id);
+  const { status } = req.body;
+
+  if (!Number.isInteger(id) || id <= 0) {
+    res.status(400).json({
+      message: "Invalid task ID",
+    });
+    return;
+  }
+
+  try {
+    const data = await prisma.task.update({
+      where: {
+        id,
+      },
+      data: {
+        status,
+      },
+    });
+
+    res.json({ success: true, data });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : "Unknown error";
+
+    res.status(500).json({ message: `Error updating a task: ${message}` });
+  }
+};
