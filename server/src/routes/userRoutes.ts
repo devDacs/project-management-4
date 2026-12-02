@@ -1,9 +1,14 @@
 import { Router } from "express";
-import { createUser, getUsers } from "../controllers/userController.js";
+import {
+  createUser,
+  getUserByCognitoId,
+  getUsers,
+} from "../controllers/userController.js";
 
 const router = Router();
 
 router.get("/", getUsers);
+router.get("/cognitoId/:cognitoId", getUserByCognitoId);
 router.post("/", createUser);
 
 export default router;

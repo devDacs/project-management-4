@@ -43,3 +43,38 @@ export const createUser = async (
     res.status(500).json({ message: `Error creating a user: ${message}` });
   }
 };
+
+export const getUserByCognitoId = async (
+  req: Request<{ cognitoId: string }>,
+  res: Response,
+): Promise<void> => {
+  const cognitoId = req.params.cognitoId;
+
+  if (typeof cognitoId !== "string") {
+    res.status(400).json({
+      message: "Invalid Cognito ID",
+    });
+    return;
+  }
+
+  try {
+    const data = await prisma.user.findUnique({
+      where: {
+        cognitoId,
+      },
+    });
+
+    if (!data) {
+      res.status(404).json({
+        message: "User not found",
+      });
+      return;
+    }
+
+    res.json({ success: true, data });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : "Unknown error";
+
+    res.status(500).json({ message: `Error retrieving a user: ${message}` });
+  }
+};
