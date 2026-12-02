@@ -2,7 +2,7 @@
 
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { toggleSidebarCollapsed } from "@/store/slices/globalSlice";
-import { LockIcon, User, X } from "lucide-react";
+import { LockIcon, X } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
@@ -10,8 +10,6 @@ import { PrioritySidebarList } from "@/features/tasks";
 import { ProjectSidebarList } from "@/features/projects";
 import Accordion from "./components/Accordion";
 import SidebarMenu from "./components/SidebarMenu";
-import { useGetAuthUserQuery } from "@/features/users";
-import { signOut } from "aws-amplify/auth";
 
 const Sidebar = () => {
   const [showProjects, setShowProjects] = useState(false);
@@ -31,16 +29,6 @@ const Sidebar = () => {
 
   const handleShowPriority = () => {
     setShowPriority((prev) => !prev);
-  };
-
-  const { data: currentUser } = useGetAuthUserQuery({});
-
-  const handleSignOut = async () => {
-    try {
-      await signOut();
-    } catch (error: any) {
-      console.error(`Error signing out: ${error}`);
-    }
   };
 
   return (
@@ -103,39 +91,6 @@ const Sidebar = () => {
           {/* PRIORITIES LIST */}
           <PrioritySidebarList />
         </Accordion>
-      </div>
-
-      {/* USER */}
-      <div className="z-10 mt-32 flex w-full flex-col items-center gap-4 bg-white px-8 py-4 dark:bg-black md:hidden">
-        <div className="flex w-full items-center gap-3">
-          {/* AVATAR */}
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center">
-            {currentUser?.userDetails?.profilePictureUrl ? (
-              <Image
-                src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}/${currentUser?.userDetails?.profilePictureUrl}`}
-                alt={currentUser?.userDetails?.username}
-                width={100}
-                height={100}
-                className="h-full w-full rounded-full object-cover"
-              />
-            ) : (
-              <User className="h-6 w-6 cursor-pointer rounded-full dark:text-white" />
-            )}
-          </div>
-
-          {/* USERNAME */}
-          <span className="min-w-0 flex-1 truncate text-gray-800 dark:text-white">
-            {currentUser?.userDetails?.username}
-          </span>
-
-          {/* LOGOUT BUTTON */}
-          <button
-            className="shrink-0 rounded bg-blue-400 px-4 py-2 text-xs font-bold text-white hover:bg-blue-500"
-            onClick={handleSignOut}
-          >
-            Sign out
-          </button>
-        </div>
       </div>
     </div>
   );

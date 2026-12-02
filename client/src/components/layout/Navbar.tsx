@@ -1,16 +1,13 @@
 "use client";
 
 import { ROUTES } from "@/constants/routes";
-import { useGetAuthUserQuery } from "@/features/users";
 import { cn } from "@/lib/utils";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import {
   toggleDarkMode,
   toggleSidebarCollapsed,
 } from "@/store/slices/globalSlice";
-import { signOut } from "aws-amplify/auth";
-import { Menu, Moon, Search, Settings, Sun, User } from "lucide-react";
-import Image from "next/image";
+import { Menu, Moon, Search, Settings, Sun } from "lucide-react";
 import Link from "next/link";
 
 const Navbar = () => {
@@ -26,16 +23,6 @@ const Navbar = () => {
 
   const handleDarkMode = () => {
     dispatch(toggleDarkMode());
-  };
-
-  const { data: currentUser } = useGetAuthUserQuery({});
-
-  const handleSignOut = async () => {
-    try {
-      await signOut();
-    } catch (error: any) {
-      console.error(`Error signing out: ${error}`);
-    }
   };
 
   return (
@@ -88,38 +75,6 @@ const Navbar = () => {
         </Link>
 
         <div className="ml-2 mr-5 hidden min-h-[2em] w-[0.1rem] bg-gray-200 md:inline-block" />
-
-        <div className="hidden items-center justify-between md:flex">
-          <div className="flex items-center gap-3">
-            {/* Avatar */}
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center">
-              {currentUser?.userDetails?.profilePictureUrl ? (
-                <Image
-                  src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}/${currentUser?.userDetails?.profilePictureUrl}`}
-                  alt={currentUser?.userDetails?.username}
-                  width={100}
-                  height={100}
-                  className="h-full w-full rounded-full object-cover"
-                />
-              ) : (
-                <User className="h-6 w-6 rounded-full dark:text-white" />
-              )}
-            </div>
-
-            {/* Username */}
-            <span className="text-gray-800 dark:text-white">
-              {currentUser?.userDetails?.username}
-            </span>
-          </div>
-
-          {/* Logout Button */}
-          <button
-            className="rounded bg-blue-400 px-4 py-2 text-xs font-bold text-white hover:bg-blue-500"
-            onClick={handleSignOut}
-          >
-            Sign out
-          </button>
-        </div>
       </div>
     </div>
   );

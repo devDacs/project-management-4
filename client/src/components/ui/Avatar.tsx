@@ -8,7 +8,7 @@ type Props = {
 const Avatar = ({ src, alt }: Props) => {
   return (
     <Image
-      src={`${process.env.NEXT_PUBLIC_IMAGE_BASE_URL}/${src}`}
+      src={`/${src}`}
       alt={alt}
       width={100}
       height={50}

@@ -6,4 +6,3 @@ export { default as UserCard } from "./components/UserCard";
 export type { User } from "./types/user.types";
 
 /* RTK Query */
-export { useGetAuthUserQuery } from "./services/userApi";
