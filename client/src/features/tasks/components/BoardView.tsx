@@ -1,7 +1,10 @@
 "use client";
 
 import { DndProvider } from "react-dnd";
-import { useGetTasksByProjectIdQuery } from "../services/taskApi";
+import {
+  useGetTasksByProjectIdQuery,
+  useUpdateTaskStatusByIdMutation,
+} from "../services/taskApi";
 import { TaskStatus } from "../types/task.types";
 import { HTML5Backend } from "react-dnd-html5-backend";
 import TaskColumn from "./TaskColumn";
@@ -17,6 +20,11 @@ const BoardView = ({ projectId, onAddNewTaskByStatus }: Props) => {
     isLoading,
     isError,
   } = useGetTasksByProjectIdQuery({ projectId: Number(projectId) });
+  const [updateTaskStatus] = useUpdateTaskStatusByIdMutation();
+
+  const moveTask = (id: number, toStatus: string) => {
+    updateTaskStatus({ id, status: toStatus });
+  };
 
   if (isLoading) return <div>Loading tasks...</div>;
 
@@ -30,7 +38,7 @@ const BoardView = ({ projectId, onAddNewTaskByStatus }: Props) => {
             key={status}
             status={status}
             tasks={tasks}
-            moveTask={() => {}}
+            moveTask={moveTask}
             onAddNewTask={() => onAddNewTaskByStatus(status)}
           />
         ))}
