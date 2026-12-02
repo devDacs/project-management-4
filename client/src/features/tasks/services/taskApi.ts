@@ -35,6 +35,14 @@ const taskApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["Tasks"],
     }),
+    updateTaskStatusById: mutation<Task, { id: number; status: string }>({
+      query: ({ id, status }) => ({
+        url: `tasks/${id}/status`,
+        method: "PATCH",
+        body: { status },
+      }),
+      invalidatesTags: (_, __, { id }) => [{ type: "Tasks" as const, id }],
+    }),
   }),
 });
 
@@ -42,4 +50,5 @@ export const {
   useGetTasksByProjectIdQuery,
   useGetTasksByUserIdQuery,
   useCreateTaskMutation,
+  useUpdateTaskStatusByIdMutation,
 } = taskApi;
