@@ -6,6 +6,7 @@ import {
   Board,
   ProjectList as List,
   ProjectTable as Table,
+  TaskStatus,
   Timeline,
 } from "@/features/tasks";
 import CreateTaskModal from "@/features/tasks/components/CreateTaskModal";
@@ -17,6 +18,7 @@ type Props = {
 
 const ProjectDetailsPage = ({ id }: Props) => {
   const [isModalNewTaskOpen, setIsModalNewTaskOpen] = useState(false);
+  const [toStatus, setToStatus] = useState<TaskStatus | null>(null);
 
   const { lastActiveProjectTab: activeTab } = useAppSelector(
     ({ global }) => global,
@@ -28,14 +30,24 @@ const ProjectDetailsPage = ({ id }: Props) => {
       <CreateTaskModal
         projectId={id}
         isOpen={isModalNewTaskOpen}
+        toStatus={toStatus}
         onClose={() => {
           setIsModalNewTaskOpen(false);
+          setToStatus(null);
         }}
       />
 
       <ProjectHeader activeTab={activeTab} />
 
-      {activeTab == "Board" && <Board />}
+      {activeTab == "Board" && (
+        <Board
+          projectId={id}
+          onAddNewTaskByStatus={(status) => {
+            setToStatus(status);
+            setIsModalNewTaskOpen(true);
+          }}
+        />
+      )}
 
       {activeTab == "List" && (
         <List projectId={id} onAddNewTask={() => setIsModalNewTaskOpen(true)} />
